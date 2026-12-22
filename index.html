@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nini 🎀</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background: #fff0f5;
+  color: #91465f;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  padding: 65px 18px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg,#ffe0eb,#fff5f8,#ffc9dc);
+}
+
+.tag {
+  font-family: sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(48px,12vw,85px);
+  color: #d85d88;
+  font-weight: normal;
+}
+
+.subtitle {
+  margin: 15px 0 30px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  background: #d85d88;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .3s;
+  font-family: sans-serif;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #bd426f;
+}
+
+.small {
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+h2 {
+  font-size: 32px;
+  color: #d85d88;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+.envelope-section {
+  background: #fff8fa;
+}
+
+.envelope {
+  width: 210px;
+  height: 140px;
+  margin: 40px auto;
+  position: relative;
+  cursor: pointer;
+  background: #e9a1bb;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 20px #d98aa955;
+}
+
+.envelope:before {
+  content: "💌";
+  font-size: 65px;
+  z-index: 2;
+}
+
+.letter {
+  display: none;
+  max-width: 450px;
+  margin: 20px auto;
+  padding: 28px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px #d98aa933;
+  animation: appear .7s ease;
+}
+
+.letter.show {
+  display: block;
+}
+
+.gallery {
+  background: #ffe5ef;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+  max-width: 550px;
+  margin: 30px auto;
+}
+
+.photo {
+  height: 190px;
+  background: linear-gradient(145deg,#ffc1d6,#ffeaf1);
+  border: 6px solid white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px #d98aa933;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo input {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  width: calc(100% - 10px);
+  font-size: 10px;
+  background: #ffffffdd;
+  border-radius: 8px;
+}
+
+.secret {
+  background: #fff8fa;
+}
+
+.secret-box {
+  max-width: 440px;
+  margin: 25px auto;
+  padding: 30px;
+  background: #ffe5ef;
+  border-radius: 20px;
+}
+
+.hidden-message {
+  display: none;
+  margin-top: 22px;
+  animation: appear .8s ease;
+}
+
+.hidden-message.show {
+  display: block;
+}
+
+.cake-section {
+  background: linear-gradient(#ffe5ef,#fff5f8);
+}
+
+.cake {
+  font-size: 110px;
+  margin: 20px;
+  animation: bounce 2s infinite;
+}
+
+footer {
+  padding: 35px 15px;
+  background: #d85d88;
+  color: white;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  z-index: 5;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-13px);}
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@media(max-width:450px) {
+  section {padding: 55px 16px;}
+  .photos {gap: 9px;}
+  .photo {height: 155px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+<section class="hero">
+  <div class="tag">A LITTLE SURPRISE FOR YOU ♡</div>
+  <h1>Nini 🎀</h1>
+  <p class="subtitle">
+    Today is all about you!<br>
+    Someone made something special for you.
+  </p>
+  <button onclick="document.getElementById('envelope').scrollIntoView({behavior:'smooth'})">
+    Open Your Surprise 💗
+  </button>
+  <p class="small">Made with love, just for you ✨</p>
+</section>
+
+<!-- ENVELOPE -->
+<section class="envelope-section" id="envelope">
+  <h2>A little letter for you 💌</h2>
+  <p>There's something I've been wanting to tell you...</p>
+
+  <div class="envelope" onclick="openLetter()"></div>
+
+  <button onclick="openLetter()">Open my letter ♡</button>
+
+  <div class="letter" id="letter">
+    <h2>Dear Nini, 💗</h2>
+    <p>
+      Happiest Birthday to you!
+      I hope your day is filled with happiness,
+      laughter and beautiful memories.
+      You deserve all the love and good things
+      this world has to offer.
+      Keep smiling and keep shining.
+      May all your little dreams come true!
+      Sending you lots of love. 🎀
+    </p>
+    <p style="margin-top:20px;">With lots of love ♡</p>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="gallery">
+  <h2>Little Moments 📸</h2>
+  <p>Some memories deserve to stay forever.</p>
+
+  <div class="photos">
+    <div class="photo">
+      <img id="pic1" alt="Memory one">
+      <input type="file" accept="image/*" onchange="uploadPhoto(event,'pic1')">
+    </div>
+    <div class="photo">
+      <img id="pic2" alt="Memory two">
+      <input type="file" accept="image/*" onchange="uploadPhoto(event,'pic2')">
+    </div>
+    <div class="photo">
+      <img id="pic3" alt="Memory three">
+      <input type="file" accept="image/*" onchange="uploadPhoto(event,'pic3')">
+    </div>
+    <div class="photo">
+      <img id="pic4" alt="Memory four">
+      <input type="file" accept="image/*" onchange="uploadPhoto(event,'pic4')">
+    </div>
+  </div>
+  <p class="small">Choose photos from your phone to add memories ♡</p>
+</section>
+
+<!-- SECRET MESSAGE -->
+<section class="secret">
+  <h2>A Secret For You ✨</h2>
+  <div class="secret-box">
+    <p>There's one more thing waiting for you...</p>
+    <br>
+    <button onclick="revealMessage()">Reveal my secret 💗</button>
+
+    <div class="hidden-message" id="secretMessage">
+      <h2>You are special! 🥹</h2>
+      <p>
+        Never forget how wonderful you are.
+        I hope you always find reasons to smile,
+        people who make you happy,
+        and moments that make life beautiful.
+        You deserve the absolute best, Nini! ❤️
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- BIRTHDAY CAKE -->
+<section class="cake-section">
+  <h2>Make A Wish! 🎂</h2>
+  <div class="cake">🎂</div>
+  <p>Close your eyes and make a beautiful wish!</p>
+  <br>
+  <button onclick="celebrate()">Celebrate Nini! 🎉</button>
+  <p id="celebration" style="margin-top:20px;"></p>
+</section>
+
+<footer>
+  <h2 style="color:white;">Happy Birthday, Nini! 🎀</h2>
+  <p>May your life always be as beautiful as your smile.</p>
+  <p style="margin-top:15px;">Made with ♡ just for you.</p>
+</footer>
+
+<!-- MUSIC BUTTON -->
+<button id="musicButton"
+style="position:fixed;right:15px;bottom:15px;z-index:10;
+border-radius:50%;width:53px;height:53px;padding:0;">
+🎵
+</button>
+
+<script>
+
+// ENVELOPE
+function openLetter() {
+  document.getElementById('letter').classList.add('show');
+}
+
+// SECRET MESSAGE
+function revealMessage() {
+  document.getElementById('secretMessage').classList.add('show');
+}
+
+// PHOTO UPLOAD
+function uploadPhoto(event,id) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById(id).src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// FLOATING HEARTS
+const hearts = ['💗','💕','💖','🎀','♡'];
+
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.fontSize = (15+Math.random()*20)+'px';
+  heart.style.animationDuration = (5+Math.random()*5)+'s';
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(),10000);
+},600);
+
+// CAKE CELEBRATION
+function celebrate() {
+  document.getElementById('celebration').textContent =
+    "HAPPY BIRTHDAY NINIII!! 🎉💗🎀";
+
+  for(let i=0;i<25;i++) {
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '🎉';
+      h.style.left = Math.random()*100+'vw';
+      h.style.fontSize = '25px';
+      h.style.animationDuration = '4s';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),4500);
+    },i*70);
+  }
+}
+
+// ORIGINAL BACKGROUND MELODY USING WEB AUDIO
+let audioContext;
+let playing = false;
+let musicTimer;
+let noteIndex = 0;
+
+const melody = [523.25,659.25,783.99,659.25,
+                587.33,698.46,880,783.99,
+                659.25,783.99,880,1046.5];
+
+function playNote() {
+  if(!playing || !audioContext) return;
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = 'sine';
+  osc.frequency.value = melody[noteIndex % melody.length];
+
+  gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.08,audioContext.currentTime+0.05);
+  gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.45);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start();
+  osc.stop(audioContext.currentTime+0.5);
+
+  noteIndex++;
+}
+
+document.getElementById('musicButton').onclick = async function() {
+  if(!audioContext) {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if(!Audio) {
+      alert('Audio is not supported by this browser.');
+      return;
+    }
+    audioContext = new Audio();
+  }
+
+  if(audioContext.state === 'suspended') {
+    await audioContext.resume();
+  }
+
+  playing = !playing;
+
+  if(playing) {
+    playNote();
+    musicTimer = setInterval(playNote,450);
+    this.textContent = '⏸️';
+  } else {
+    clearInterval(musicTimer);
+    this.textContent = '🎵';
+  }
+};
+
+</script>
+</body>
+</html>
