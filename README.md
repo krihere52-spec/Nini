@@ -1,2 +1,2 @@
 # Nini
-A special birthday surprise for nini 💓🎀
+A special birthday surprise for my kuchupuchu 💓🎀
